@@ -1,0 +1,34 @@
+Pflanzenart(
+    art_id PRIMARY KEY,
+    wissenschaftlicher_name,
+    deutscher_name,
+    familie,
+    herkunftsregion,
+    pflegehinweise
+)
+
+Pflanze(
+    pflanz_id PRIMARY KEY,
+    pflanzcode,
+    pflanzdatum,
+    standort,
+    pflegezustand,
+    art_id FOREIGN KEY REFERENCES Pflanzenart(art_id)
+)
+
+Person(
+    person_id PRIMARY KEY,
+    name,
+    rolle
+)
+
+Beobachtung(
+    beob_id PRIMARY KEY,
+    datum,
+    bluetenstand,
+    wuchshoehe,
+    schaedlingsbefall,
+    notizen,
+    pflanz_id FOREIGN KEY REFERENCES Pflanze(pflanz_id),
+    person_id FOREIGN KEY REFERENCES Person(person_id)
+)

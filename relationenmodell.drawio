@@ -1,0 +1,44 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Relationenmodell" id="relationenmodell1">
+    <mxGraphModel dx="1020" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Pflanzenart -->
+        <mxCell id="pflanzenart" value="Pflanzenart&#xa;---&#xa;art_id (PK)&#xa;wissenschaftlicher_name&#xa;deutscher_name&#xa;familie&#xa;herkunftsregion&#xa;pflegehinweise" style="shape=rectangle;whiteSpace=wrap;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="220" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Pflanze -->
+        <mxCell id="pflanze" value="Pflanze&#xa;---&#xa;pflanz_id (PK)&#xa;pflanzcode&#xa;pflanzdatum&#xa;standort&#xa;pflegezustand&#xa;art_id (FK)" style="shape=rectangle;whiteSpace=wrap;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="220" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Person -->
+        <mxCell id="person" value="Person&#xa;---&#xa;person_id (PK)&#xa;name&#xa;rolle" style="shape=rectangle;whiteSpace=wrap;rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="80" y="320" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Beobachtung -->
+        <mxCell id="beobachtung" value="Beobachtung&#xa;---&#xa;beob_id (PK)&#xa;datum&#xa;bluetenstand&#xa;wuchshoehe&#xa;schaedlingsbefall&#xa;notizen&#xa;pflanz_id (FK)&#xa;person_id (FK)" style="shape=rectangle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="380" y="300" width="260" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pflanzenart" target="pflanze">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pflanze" target="beobachtung">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="person" target="beobachtung">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

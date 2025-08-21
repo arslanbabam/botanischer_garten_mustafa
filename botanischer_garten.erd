@@ -1,0 +1,51 @@
+# Entities
+entity Pflanzenart {
+    art_id: int PK
+    wissenschaftlicher_name: string
+    deutscher_name: string
+    familie: string
+    herkunftsregion: string
+    pflegehinweise: string
+}
+
+entity Pflanze {
+    pflanz_id: int PK
+    pflanzcode: string
+    pflanzdatum: date
+    standort: string
+    pflegezustand: string
+    art_id: int FK
+}
+
+entity Beobachtung {
+    beob_id: int PK
+    datum: date
+    bluetenstand: string
+    wuchshoehe: float
+    schaedlingsbefall: string
+    notizen: string
+    pflanz_id: int FK
+    person_id: int FK
+}
+
+entity Person {
+    person_id: int PK
+    name: string
+    rolle: string
+}
+
+# Relationships
+relationship besteht_aus {
+    Pflanzenart 1
+    Pflanze N
+}
+
+relationship hat {
+    Pflanze 1
+    Beobachtung N
+}
+
+relationship fuehrt_durch {
+    Person 1
+    Beobachtung N
+}
